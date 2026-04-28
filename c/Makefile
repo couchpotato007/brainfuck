@@ -3,23 +3,27 @@ CFLAGS = -Wall -g
 LDFLAGS =
 
 TARGET = bf
+BUILD_DIR = build
 
 SRCS = main.c
+OBJS = $(SRCS:%.c=$(BUILD_DIR)/%.o)
 
-OBJS = $(SRCS:.c=.o)
+TARGET_PATH = $(BUILD_DIR)/$(TARGET)
 
-.PHONY: all clean
+.PHONY: all clean run
 
-all: $(TARGET)
+all: $(TARGET_PATH)
 
-$(TARGET): $(OBJS)
+$(TARGET_PATH): $(OBJS)
+	@mkdir -p $(BUILD_DIR)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
-%.o: %.c
+$(BUILD_DIR)/%.o: %.c
+	@mkdir -p $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
 run: all
-	./$(TARGET)
+	./$(TARGET_PATH)
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -rf $(BUILD_DIR)
